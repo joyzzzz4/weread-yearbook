@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信读书年度阅读图鉴"
+  short_description: "先勾选要排除的书，再用真实阅读记录生成带来年书单的离线年报"
+  default_prompt: "请用 $weread-yearbook 制作我今年的微信读书年度阅读图鉴，先列出书单让我选择哪些书不参与分析。"

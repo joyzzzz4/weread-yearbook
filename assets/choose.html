@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>选择年报书目 · 微信读书</title>
+<style>
+:root{--ink:#11483f;--muted:#46655d;--rule:#a3aea1;--paper:#f3f1e4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#161d19;font:17px/1.6 Georgia,"Songti SC","Noto Serif CJK SC",serif}
+main,.bottom{max-width:840px;padding:0 24px;margin:auto}header{border-block:1px solid var(--ink);margin:38px 0 20px;padding:16px 0 20px}
+header small{letter-spacing:.06em;color:var(--ink)}h1{font-size:clamp(30px,6vw,46px);line-height:1.16;color:var(--ink);margin:12px 0}p{margin:0}small,.help{color:var(--muted);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}input,button,textarea{font:inherit;color:var(--ink);border-radius:0}
+button{cursor:pointer;border:1px solid var(--ink);padding:7px 14px;background:var(--ink);color:var(--paper);white-space:nowrap}
+button:hover{background:#23635a}button:disabled{opacity:.5;cursor:default}button.reset{background:none;color:var(--ink);border:0;text-decoration:underline}
+input[type=search],textarea{width:100%;min-width:0;background:transparent;border:1px solid var(--rule);padding:7px 10px}
+input[type=checkbox]{width:21px;height:21px;margin:0;accent-color:var(--ink)}
+ul{list-style:none;margin:18px 0 20px;padding:0}li{border-top:1px dotted var(--rule)}li label{display:grid;grid-template-columns:25px 38px 1fr;align-items:center;padding:13px 3px;gap:8px;cursor:pointer}
+li:has(:checked){background:#e1e4d5}li small{display:block;line-height:1.45;margin-top:4px}i{font:italic 21px Georgia;color:var(--muted)}strong{overflow-wrap:anywhere;color:var(--ink)}
+footer{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--ink);padding:11px 0 max(12px,env(safe-area-inset-bottom));box-shadow:0 -8px 20px #1932280b}
+.bottom>label{display:flex;align-items:center;gap:10px;font-size:15px;margin:3px 0 8px}.bottom>label input{flex-shrink:0}
+textarea{height:46px;resize:vertical;font-size:15px}#msg{margin-top:5px}#count{color:var(--ink);font-size:16px}
+@media(max-width:540px){main,.bottom{padding:0 16px}header{margin-top:16px}li label{grid-template-columns:24px 30px 1fr}button{padding:8px 10px;font-size:15px}.bottom>label,.help{font-size:13px}}
+</style></head>
+<body><main><header>
+<small>WEREAD　 /　 READING ARCHIVE　 /　 <!--RANGE--></small>
+<h1>哪些书不参与分析？</h1><p>勾选想排除的书。全部保留时，直接复制下方的选择。</p>
+</header><div class="row"><input type="search" aria-label="按书名或作者搜索" placeholder="按书名或作者搜索"><button class="reset" type="button">清空选择</button></div>
+<ul><!--ROWS--></ul><p id="empty" hidden>没有匹配的书，试试作者或书名中的几个字。</p>
+</main>
+<footer><div class="bottom"><strong id="count" aria-live="polite"></strong>
+<label><input type="checkbox" id="keep">勾选的书仍保留在书架、基础统计和阅读记录里</label>
+<div class="row"><textarea id="reply" readonly aria-label="回复内容" rows="1"></textarea><button id="copy" type="button">复制选择</button></div>
+<p id="msg" class="help" role="status">复制后发回原对话，确认后才会生成年报。</p></div></footer>
+<script>
+const $=s=>document.querySelector(s), list=[...document.querySelectorAll("li")], keep=$("#keep"), reply=$("#reply"), btn=$("#copy"), msg=$("#msg"), search=$("[type=search]");
+function sync(){
+ const chosen=list.filter(li=>li.querySelector("input").checked).map(li=>li.querySelector("input").value);
+ const left=list.length-chosen.length;
+ $("#count").textContent="纳入分析 "+left+" 本　·　已选排除 "+chosen.length+" 本";
+ keep.disabled=!chosen.length;btn.disabled=!left;
+ reply.value=!left?"":!chosen.length?"全部保留":(keep.checked?"仅不分析，保留阅读记录，编号 ":"整本排除，编号 ")+chosen.join("、");
+ msg.textContent=left?"复制后发回原对话，确认后才会生成年报。":"请至少保留一本书，或回到对话取消生成。";
+}
+function filter(){
+ for(const li of list)li.hidden=!li.textContent.toLowerCase().includes(search.value.toLowerCase().trim());
+ $("#empty").hidden=list.some(li=>!li.hidden);
+}
+search.oninput=filter;
+document.addEventListener("change",sync);
+$(".reset").onclick=()=>{for(const el of document.querySelectorAll("[type=checkbox]"))el.checked=false;search.value="";filter();sync()};
+btn.onclick=async()=>{
+ reply.focus();reply.select();reply.setSelectionRange(0,reply.value.length);
+ let ok=false;try{await navigator.clipboard.writeText(reply.value);ok=true}catch(e){try{ok=document.execCommand("copy")}catch(e){}}
+ msg.textContent=ok?"已复制，请粘贴到原对话。":"请手动复制已选中的文字，发回原对话。";
+};
+sync()
+</script></body></html>

@@ -1,0 +1,83 @@
+.all-cover .cover-heading { padding: 21px 0 28px; }
+.all-cover .stats { grid-template-columns: .75fr .77fr 1.22fr 1.08fr 1.04fr; padding: 22px 0 25px; }
+.all-cover .stat { padding-inline: 17px 8px; }
+.all-cover .stat:first-child { padding-left: 0; }
+.all-cover .stat dd { margin-top: 10px; }
+.all-cover .stat-value { font-size: 59px; }
+.all-cover .cover-method { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.all-cover .shelf { padding-top: 24px; }
+.all-cover .covers { margin-top: 17px; row-gap: 13px; }
+.all-cover .shelf-image { height: 138px; }
+
+.cover-placeholder {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  border: 1px solid var(--rule);
+  padding: 6px;
+  font: 700 13px/1.3 var(--serif);
+  color: var(--rose);
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: #EFE2D8;
+}
+.cover-placeholder span { font: 400 10px/1.2 var(--sans); color: var(--muted); }
+.all-books-page .book-title { line-height: 1.23; }
+.all-books-page .author { margin-top: 7px; }
+.book-kind { margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.all-books-page .book-time { margin-top: 13px; }
+.all-books-page .time-missing { padding: 0; color: var(--muted); font-size: 16px; }
+.all-books-page .finish-date { margin-top: 7px; }
+
+.full-monthly-page .mini-shelf figure {
+  position: relative;
+  flex: 0 0 min(31%, 76px);
+  height: 109px;
+  margin: 0;
+}
+.full-monthly-page .mini-shelf .mini-cover { width: 100%; height: 100%; object-fit: contain; object-position: left bottom; }
+.mini-import, .tree-import {
+  padding: 2px 3px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.1;
+}
+.mini-import { position: absolute; bottom: 1px; right: 1px; }
+.tree-import { position: absolute; bottom: 2px; right: 2px; }
+.full-garden-page .plot {
+  display: grid;
+  grid-template-columns: repeat(6, 41px);
+  grid-auto-rows: 51px;
+  justify-content: start;
+  align-content: start;
+  min-height: 120px;
+  gap: 3px 6px;
+}
+.garden-pictogram svg { width: 41px; height: 51px; }
+.full-garden-page .month-count { margin-left: 10px; color: var(--muted); font: 400 13px/1 var(--sans); }
+
+@media screen and (max-width: 620px) {
+  .all-cover .cover-heading { padding: 15px 0 18px; }
+  .all-cover .stats { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; }
+  .all-cover .stat, .all-cover .stat:first-child { padding: 9px 7px 12px; }
+  .all-cover .stat:nth-child(even) { padding-left: 12px; }
+  .all-cover .stat dd { margin-top: 5px; }
+  .all-cover .stat-value { font-size: 39px; }
+  .all-cover .cover-method { font-size: 11px; }
+  .all-cover .shelf { padding-top: 19px; }
+  .all-cover .covers { margin-top: 10px; row-gap: 7px; }
+  .all-cover .shelf-image { height: auto; }
+  .all-books-page .book-title { overflow-wrap: anywhere; }
+  .all-books-page .author { margin-top: 5px; }
+  .book-kind { font-size: 11px; }
+  .all-books-page .book-time { margin-top: 7px; }
+  .all-books-page .time-missing { font-size: 12px; }
+  .all-books-page .finish-date { margin-top: 4px; }
+  .full-monthly-page .mini-shelf figure { height: 59px; }
+  .mini-import, .tree-import { font-size: 7px; }
+  .full-garden-page .plot { grid-template-columns: repeat(6,minmax(0,21px)); grid-auto-rows: 29px; min-height: 68px; gap: 2px; }
+  .garden-pictogram svg { width: 21px; height: 29px; }
+  .full-garden-page .month-count { margin-left: 5px; font-size: 10px; }
+}

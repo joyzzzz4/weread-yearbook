@@ -1,0 +1,27 @@
+/* Scope additions for partial periods and unverified records. */
+.multi-year .year { font-size: 143px; line-height: 1.1; }
+.shelf-continuation .shelf { padding-top: 3px; }
+.shelf-continuation .shelf-head h2 { font-size: 28px; }
+.compact-books .book-row { height: 202px; }
+.compact-books .book-cover { height: 174px; }
+.compact-books .quote { max-height: 181px; }
+.quote-body p { white-space: pre-line; }
+.quote-excerpt, .profile-aside { display: block; color: var(--muted); font: 400 13px/1.4 var(--sans); }
+.quote-excerpt { margin-bottom: 4px; }
+.profile-aside { margin-top: 6px; }
+.empty-analysis { padding: 30px 0; font: 400 24px/1.5 var(--serif); color: var(--muted); }
+.personality-note { margin-bottom: 10px; }
+.missing-day { outline: 1px dashed var(--rule); outline-offset: -2px; color: var(--muted); }
+.garden-overflow { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.full-garden-page .plot { grid-auto-rows: 43px; }
+.full-garden-page .garden-pictogram svg { height: 43px; }
+@media screen and (max-width: 620px) {
+  .multi-year .year { font-size: clamp(54px, 16vw, 98px); }
+  .compact-books .book-row { height: auto; }
+  .compact-books .book-cover { height: 112px; }
+  .compact-books .quote { max-height: none; }
+  .empty-analysis { padding: 13px 0; font-size: 16px; }
+  .full-garden-page .plot { grid-auto-rows: 29px; }
+  .full-garden-page .garden-pictogram svg { height: 29px; }
+  .garden-overflow { font-size: 10px; }
+}
