@@ -15,10 +15,18 @@
 
 ### 安装
 
-1. 在 GitHub 仓库页面选择 **Code → Download ZIP**，解压后进入包含 `SKILL.md` 的目录。
-2. 在 macOS 上，把 `SKILL.md`、`agents/`、`assets/`、`references/` 和 `scripts/` 一起复制到 `~/.codex/skills/weread-yearbook/`。已有旧版时，可以先备份旧目录再更新。
-3. 准备 Python 3.10 或更新版本、支持 `Intl.Segmenter` 的 Node.js，以及思源宋体常规和粗体、思源黑体常规。Python 依赖可用 `python3 -m pip install Pillow fonttools` 安装。macOS 默认从 `~/Library/Fonts` 查找字体，手动运行时也可用 `--font-dir`。所需字体文件名见 [版式与统计口径](references/layout.md)。
-4. 将自己的微信读书 API Key 配置为运行环境里的 `WEREAD_API_KEY`，或保存在 macOS 钥匙串的 `codex.weread.api-key` 项目中。在本地终端运行采集脚本时也可用 `--prompt-key` 隐藏输入。
+1. **先安装微信读书官方 Skill。** 已安装可跳过。打开终端，粘贴下面这行命令并回车。[微信读书官方安装说明](https://github.com/Tencent/WeChatReading#安装)
+
+   ```sh
+   npx skills add Tencent/WeChatReading -g
+   ```
+
+2. 在本仓库点击 **Code → Download ZIP**，解压下载的文件。
+3. 在 Codex 中打开解压后的文件夹，发送下面这句话。
+
+   > 请安装当前文件夹里的 weread-yearbook Skill，并检查生成微信读书年报需要的配置。
+
+如果 Codex 提示需要授权写入本机 Skill 目录，按提示确认即可。
 
 ### 使用
 
@@ -29,6 +37,11 @@
 确认前会先展示书目清单。你可以打开本地页面勾选，或直接回复书名、编号或「全部保留」。勾选后，把页面生成的选择发回对话。默认将勾选的书从整份年报移出。回复「仅不分析」可在书架、基础统计和阅读记录中保留这些书，后续分析按其余书目重算。
 
 生成后，用浏览器打开 HTML 即可离线翻页或打印。点击来年书单中的微信读书链接需要联网。完整工作流程见 [SKILL.md](SKILL.md)。
+
+### 首次运行遇到提示
+
+- **需要微信读书授权**。可以让 Codex 指引你在本机的隐藏输入提示中填写 API Key，或通过 `WEREAD_API_KEY` 或 macOS 钥匙串服务 `codex.weread.api-key` 配置。请勿把密钥贴进对话或仓库。[获取微信读书 API Key](https://weread.qq.com/r/weread-skills)
+- **缺少运行环境或字体**。让 Codex 根据提示检查 Python 3.10+、Pillow、fonttools、支持 `Intl.Segmenter` 的 Node.js 和思源字体。字体文件名与查找位置见 [版式与统计口径](references/layout.md)。
 
 ### 数据与隐私
 
@@ -47,10 +60,18 @@ Turn your WeRead reading history into an offline HTML yearbook with Codex. Use a
 
 ### Installation
 
-1. Choose **Code → Download ZIP** on GitHub, unzip the archive, and open the folder containing `SKILL.md`.
-2. On macOS, copy `SKILL.md` plus the `agents/`, `assets/`, `references/`, and `scripts/` folders into `~/.codex/skills/weread-yearbook/`. Back up an existing installation before replacing it if you want to keep a copy.
-3. Use Python 3.10 or later, Node.js with `Intl.Segmenter`, Source Han Serif SC Regular and Bold, and Source Han Sans SC Regular or Normal. Install the Python dependencies with `python3 -m pip install Pillow fonttools`. On macOS, the renderer checks `~/Library/Fonts`. For manual runs, use `--font-dir` to specify a font folder. See the [layout reference](references/layout.md) for expected filenames.
-4. Set your WeRead API key as `WEREAD_API_KEY` in your runtime environment, or store it in the macOS Keychain under the service name `codex.weread.api-key`. When running collection from a local terminal, use `--prompt-key` to enter the key without echoing it.
+1. **Install the official WeRead skill first.** If it’s already installed, skip this step. Open Terminal and run the command below. [Official installation instructions](https://github.com/Tencent/WeChatReading#安装)
+
+   ```sh
+   npx skills add Tencent/WeChatReading -g
+   ```
+
+2. In this repository, choose **Code → Download ZIP** and unzip the download.
+3. Open the extracted folder in Codex and send this prompt.
+
+   > Install the weread-yearbook skill from this folder and check what I need to generate a WeRead yearbook.
+
+If Codex asks for permission to write to your local skills folder, follow the approval prompt.
 
 ### Usage
 
@@ -61,6 +82,11 @@ Try this prompt in Codex.
 You can use the local picker or reply with book titles, numbers, or “keep all.” If you use the picker, copy the selection back into the conversation. Selected books are removed from the yearbook by default. Say “keep these books in the reading records only” to retain them in the bookshelf, basic totals, and reading records while recalculating the analysis from the remaining books.
 
 Open the generated HTML in a browser to read or print it offline. Links to WeRead listings in the recommendation section require internet access. See [SKILL.md](SKILL.md) for the full workflow.
+
+### First-run setup
+
+- **WeRead authorization.** Ask Codex to guide you to the hidden local prompt, or configure your API key through `WEREAD_API_KEY` or the macOS Keychain service `codex.weread.api-key`. Keep the key out of chat and the repository. [Get a WeRead API key](https://weread.qq.com/r/weread-skills)
+- **Missing dependencies or fonts.** Ask Codex to check for Python 3.10+, Pillow, fonttools, Node.js with `Intl.Segmenter`, and the Source Han fonts. The [layout reference](references/layout.md) lists the required font files and where the renderer looks for them.
 
 ### Data and privacy
 
