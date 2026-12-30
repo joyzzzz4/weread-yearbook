@@ -51,6 +51,16 @@
 
 首次采集阅读记录和核验推荐书目需要访问微信读书。生成的 HTML 可能包含书名、划线或点评节选，分享前请先检查内容。发布此仓库时仅提交源码和通用素材，把个人阅读数据、生成的年报和 API Key 留在自己的环境中。
 
+### 灵感来源
+
+感谢以下小红书作者分享他们的阅读年报。这个项目的页面设计参考了以下笔记。
+
+| 参考笔记  | 参考内容  |
+| --- | --- |
+| [微信读书 × Codex｜我的年度阅读可视化（一）](https://xhslink.com/o/A4aHpHhPdpW) | 阅读指纹、阅读生物钟、时间的去向、年度阅读花园 |
+| [2026年度阅读报告📕](https://xhslink.com/o/AVAUATXgV09) | 整体视觉风格、封面与书目内页排版 |
+| [微信读书2026年度报告（Skill 版）](https://xhslink.com/o/2mlkEzl6gVc) | 词云图、阅读性格 |
+
 ## English
 
 Turn your WeRead reading history into an offline HTML yearbook with Codex. Use a calendar year or choose a custom date range.
@@ -95,3 +105,13 @@ Open the generated HTML in a browser to read or print it offline. Links to WeRea
 ### Data and privacy
 
 Fetching reading records and verifying recommendations requires access to WeRead. The HTML can contain book titles, highlights, and excerpts from your notes, so review it before sharing. When publishing the repository, commit only the source files and reusable assets. Keep your API key, personal reading data, and generated reports in your own environment.
+
+### Credits
+
+Thanks to the Xiaohongshu creators whose reading reports inspired these parts of the project.
+
+| Source | Inspiration |
+| --- | --- |
+| [微信读书 × Codex｜我的年度阅读可视化（一）](https://xhslink.com/o/A4aHpHhPdpW) | Reading heatmap, weekly reading rhythm, time allocation, and reading garden |
+| [2026年度阅读报告📕](https://xhslink.com/o/AVAUATXgV09) | Visual style, cover design, and book-entry layouts |
+| [微信读书2026年度报告（Skill 版）](https://xhslink.com/o/2mlkEzl6gVc) | Word cloud and reading personality |
